@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { ArrowLeftRight, Scale, Thermometer, Wheat, Cookie } from 'lucide-react'
 import { NumberInput } from '@/components/number-input'
+import { DoughTempCard } from '@/components/references/dough-temp'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
@@ -37,6 +38,7 @@ export function Converter({ volume }: { volume: VolumeWeight[] }) {
       <TemperatureConverter />
       <WeightConverter />
       <YeastConverter />
+      <DoughTempCard />
     </div>
   )
 }
