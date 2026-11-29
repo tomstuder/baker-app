@@ -7,6 +7,7 @@ import { Chip } from '@/components/filter-chip'
 import { Markdown } from '@/components/markdown'
 import { PageHeader } from '@/components/page-header'
 import { Converter } from '@/components/references/converter'
+import { PricingCalculator } from '@/components/references/pricing'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -17,7 +18,7 @@ import { useContent } from '@/hooks/use-content'
 import { assetUrl, githubFileUrl, rawUrl, resolvePath, type Snapshot } from '@/lib/content'
 import { LIBRARY_PATH, loadConversions, loadGlossary, loadLibrary, loadTechniques, type GlossaryEntry, type LibraryItem, type LibraryType, type Technique } from '@/lib/references'
 
-const TABS = ['converter', 'techniques', 'glossary', 'library'] as const
+const TABS = ['converter', 'pricing', 'techniques', 'glossary', 'library'] as const
 type Tab = (typeof TABS)[number]
 
 async function load(snap: Snapshot) {
@@ -38,6 +39,7 @@ export function ReferencesPage() {
       <Tabs value={tab} onValueChange={(t) => setParams(t === 'converter' ? {} : { tab: t }, { replace: true })}>
         <TabsList className="mb-6 w-full sm:w-auto">
           <TabsTrigger value="converter">Converter</TabsTrigger>
+          <TabsTrigger value="pricing">Pricing</TabsTrigger>
           <TabsTrigger value="techniques">Techniques</TabsTrigger>
           <TabsTrigger value="glossary">Glossary</TabsTrigger>
           <TabsTrigger value="library">Library</TabsTrigger>
@@ -50,6 +52,9 @@ export function ReferencesPage() {
             <TabsContent value="converter">
               <EditBar to="/references/edit/conversions" label="Edit cup weights" />
               <Converter volume={data.volume} />
+            </TabsContent>
+            <TabsContent value="pricing">
+              <PricingCalculator />
             </TabsContent>
             <TabsContent value="techniques">
               <EditBar to="/references/techniques/new" label="New technique" icon={<Plus />} />

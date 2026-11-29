@@ -37,7 +37,7 @@ Deploy: pushing to `main` runs `.github/workflows/deploy.yml` (Pages `build_type
 - `/calculator`
 - `/recipes`, `/recipes/:slug`, `/recipes/new`, `/recipes/:slug/edit`, `/recipes/:slug/bakes/new`, `/recipes/:slug/bakes/:bake/edit`
 - `/journal`, `/journal/:slug`, `/journal/new`, `/journal/:slug/edit` (the journal was called the diary: `/diary/*` redirects, and the content folder, `config.yml` key and code names are still `diary`)
-- `/references?tab=converter|techniques|glossary|library`, `/references/techniques/:slug` (plus `/new` and `/:slug/edit`), `/references/edit/glossary|library|conversions`
+- `/references?tab=converter|pricing|techniques|glossary|library`, `/references/techniques/:slug` (plus `/new` and `/:slug/edit`), `/references/edit/glossary|library|conversions`
 - `/edit/home`, `/edit/categories?from=recipes|journal`
 
 **Reading content** (`lib/content.ts`):
@@ -80,6 +80,11 @@ Deploy: pushing to `main` runs `.github/workflows/deploy.yml` (Pages `build_type
   - `lib/recipe-math.ts`: `recipeStats`, `recipeToFormula`, and `formatOven`/`formatTemp`, which show °F · °C and treat unitless numbers as °F.
   - `lib/formula-to-recipe.ts`: `formulaToIngredients` (new recipe), `applyFormula` (update a recipe at its own flour weight; matches by name, drops "amount as written" on changed items, ignores ±0.05% calculator rounding), `describeChanges` and `batchLabel` (bake log prefill).
   - `components/save-to-recipe.tsx` passes `FromCalculator` router state to the editors. Nothing is committed without review in an editor.
+
+**Bake pricing** (`lib/pricing.ts`, pure functions; `components/references/pricing.tsx` is UI only; the References page's Pricing tab):
+- Cost per batch = ingredients (pack price ÷ pack size × amount used, converting g/kg/oz/lb or ml/l; "each" only with "each") + materials (per batch, or per piece × pieces) + hours × rate. Price per piece = cost per piece × (1 + markup %), optionally rounded up to 25¢/50¢/$1. A row whose pack and amount units are different kinds is left out of the total and named.
+- Each visitor's numbers stay in their own browser (localStorage `pricing:v1`, blank fields saved as null); a new visitor starts blank, with a "Try an example" button (`examplePricing()`, two country sourdough loaves).
+- Exports: `FILE_EXPORTS` (CSV with a BOM and formula-safe cells, TXT). PDF is the browser's print dialog: `PrintSheet` is portaled into `<body>` and `body.print-pricing` (index.css) prints it alone. Excel or Word would be new `FILE_EXPORTS` entries, each with a lazy-loaded library.
 
 **Rendering:** `components/markdown.tsx` must never enable raw HTML (no rehype-raw), because a script injected through content could steal the token. Relative image `src` values resolve to the content repo, and `imageUrls` covers photos uploaded but not yet in the snapshot. `formatDate` and `stripLeadingTitle` are in `lib/format.ts`.
 
