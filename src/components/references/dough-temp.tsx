@@ -9,6 +9,8 @@ import { convertTemp, convertTempDelta, ddtTerms, FRICTION_F, waterFlag, waterTe
 
 const round = (n: number, step = 1) => Math.round(n / step) * step
 const fmt = (n: number) => (Number.isFinite(n) ? String(Math.round(n)) : '–')
+/** Keeps one decimal (25.5°C) so the worked formula adds up. */
+const fmt1 = (n: number) => (Number.isFinite(n) ? String(Math.round(n * 10) / 10) : '–')
 
 // Quick-reference chart: kitchen temperatures down the side, target dough temperatures across.
 const CHART: Record<TempUnit, { kitchen: number[]; ddt: number[] }> = {
@@ -100,7 +102,7 @@ export function DoughTempCard() {
             <p className="text-xs text-muted-foreground">Water temperature</p>
             <p className="text-lg font-semibold tabular-nums">≈ {both(water, unit)}</p>
             <p className="mt-1 font-mono text-xs text-muted-foreground tabular-nums">
-              {fmt(ddt)} × {terms.length} − ({terms.map(fmt).join(' + ')}) = {fmt(water)}°{unit}
+              {fmt1(ddt)} × {terms.length} − ({terms.map(fmt1).join(' + ')}) = {fmt1(water)}°{unit}
             </p>
           </div>
           {flag === 'hot' && <p className="text-xs text-primary">That's hot enough to stress the levain or yeast. Mix the water into the flour first, then add them.</p>}
