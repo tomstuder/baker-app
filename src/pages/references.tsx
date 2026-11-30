@@ -20,6 +20,7 @@ import { LIBRARY_PATH, loadConversions, loadGlossary, loadLibrary, loadTechnique
 
 const TABS = ['converter', 'pricing', 'techniques', 'glossary', 'library'] as const
 type Tab = (typeof TABS)[number]
+const TAB_LABELS: Record<Tab, string> = { converter: 'Converter', pricing: 'Pricing', techniques: 'Techniques', glossary: 'Glossary', library: 'Library' }
 
 async function load(snap: Snapshot) {
   const [volume, techniques, glossary, library] = await Promise.all([loadConversions(snap), loadTechniques(snap), loadGlossary(snap), loadLibrary(snap)])
@@ -37,12 +38,13 @@ export function ReferencesPage() {
       {error && <ContentError error={error} />}
 
       <Tabs value={tab} onValueChange={(t) => setParams(t === 'converter' ? {} : { tab: t }, { replace: true })}>
-        <TabsList className="mb-6 w-full sm:w-auto">
-          <TabsTrigger value="converter">Converter</TabsTrigger>
-          <TabsTrigger value="pricing">Pricing</TabsTrigger>
-          <TabsTrigger value="techniques">Techniques</TabsTrigger>
-          <TabsTrigger value="glossary">Glossary</TabsTrigger>
-          <TabsTrigger value="library">Library</TabsTrigger>
+        {/* Five tabs only just fit a phone: smaller labels there (! wins over the trigger's own size), and the row scrolls rather than widen the page. */}
+        <TabsList className="mb-6 w-full justify-start overflow-x-auto [scrollbar-width:none] sm:w-auto sm:justify-center">
+          {TABS.map((t) => (
+            <TabsTrigger key={t} value={t} className="px-1! text-[13px]! sm:px-1.5! sm:text-sm!">
+              {TAB_LABELS[t]}
+            </TabsTrigger>
+          ))}
         </TabsList>
 
         {loading || !data ? (
