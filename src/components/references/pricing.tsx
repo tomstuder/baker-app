@@ -378,7 +378,8 @@ function Breakdown({ s, r }: { s: PricingState; r: PricingResult }) {
 /** Hidden on screen; when you press PDF it's the only thing printed, in plain black on white. */
 function PrintSheet({ s, r }: { s: PricingState; r: PricingResult }) {
   const c = s.currency
-  const today = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })
+  // Read once when the tab opens (not on every render); a printout shows the day it was made.
+  const [today] = useState(() => new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }))
   return (
     <div className="pricing-print" aria-hidden>
       <h1>{s.title || 'Bake pricing'}</h1>
