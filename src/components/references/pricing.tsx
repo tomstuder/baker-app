@@ -159,7 +159,7 @@ export function PricingCalculator() {
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="pr-rate">Rate per hour</Label>
-              <NumberInput id="pr-rate" value={s.hourlyRate} onChange={(v) => set('hourlyRate', v)} suffix={c} className="w-full" />
+              <NumberInput id="pr-rate" value={s.hourlyRate} onChange={(v) => set('hourlyRate', v)} prefix={c} className="w-full" />
             </div>
           </div>
         </Section>
@@ -307,7 +307,7 @@ function IngredientRow({
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)_minmax(0,1.2fr)_auto]">
         <div className="space-y-1.5">
           <Label htmlFor={`${id}-price`}>Pack price</Label>
-          <NumberInput id={`${id}-price`} value={i.packPrice} onChange={(v) => onChange({ packPrice: v })} suffix={currency} className="w-full" />
+          <NumberInput id={`${id}-price`} value={i.packPrice} onChange={(v) => onChange({ packPrice: v })} prefix={currency} className="w-full" />
         </div>
         <div className="space-y-1.5">
           <Label htmlFor={`${id}-size`}>Pack size</Label>
@@ -342,7 +342,7 @@ function ExtraRow({ item: e, index: n, currency, onChange, onRemove }: { item: E
       </div>
       <div className="w-24 space-y-1.5">
         <Label htmlFor={`${id}-cost`}>Cost</Label>
-        <NumberInput id={`${id}-cost`} value={e.cost} onChange={(v) => onChange({ cost: v })} suffix={currency} className="w-full" />
+        <NumberInput id={`${id}-cost`} value={e.cost} onChange={(v) => onChange({ cost: v })} prefix={currency} className="w-full" />
       </div>
       <div className="flex items-center gap-2">
         <div className="flex gap-1.5" role="group" aria-label="Charged">
